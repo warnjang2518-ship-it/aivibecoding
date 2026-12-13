@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="light" data-font-size="md" data-template="academic">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Vibe Code — รายวิชาสร้างซอฟต์แวร์ยุคใหม่ด้วย AI</title>
+  <meta name="description" content="เว็บไซต์รายวิชา AI Vibe Code เรียนรู้การพัฒนาซอฟต์แวร์ด้วย AI แบบมีโครงสร้าง รองรับโหมดกลางวัน/กลางคืน ภาษาไทย/อังกฤษ และปรับขนาดตัวอักษร" />
+
+  <!-- Pre-paint theme, font size, and language bootstrap to prevent FOUC -->
+  <script>
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem('vibe_theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = savedTheme === 'dark' || savedTheme === 'light' ? savedTheme : (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+
+        var savedSize = localStorage.getItem('vibe_font_size');
+        if (savedSize === 'sm' || savedSize === 'md' || savedSize === 'lg' || savedSize === 'xl') {
+          document.documentElement.setAttribute('data-font-size', savedSize);
+        }
+
+        var savedLang = localStorage.getItem('vibe_lang');
+        if (savedLang === 'th' || savedLang === 'en') {
+          document.documentElement.setAttribute('lang', savedLang);
+        }
+
+        var savedTpl = localStorage.getItem('vibe_template');
+        if (savedTpl === 'academic' || savedTpl === 'tech' || savedTpl === 'bento') {
+          document.documentElement.setAttribute('data-template', savedTpl);
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- Fonts with clean system fallback for offline viewing -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+Thai:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body id="top">
+  <!-- Sticky Navigation Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark" aria-hidden="true">&gt;_</span>
+        <span>AI Vibe Code</span>
+      </a>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a href="#overview" data-i18n="nav.overview">ภาพรวมวิชา</a></li>
+          <li><a href="#syllabus" data-i18n="nav.syllabus">บทเรียน</a></li>
+          <li><a href="#prompt-lab" data-i18n="nav.lab">Prompt Lab</a></li>
+          <li><a href="#tools" data-i18n="nav.tools">เครื่องมือ</a></li>
+          <li><a href="#projects" data-i18n="nav.projects">โปรเจกต์</a></li>
+          <li><a href="#faq" data-i18n="nav.faq">คำถามที่พบบ่อย</a></li>
+        </ul>
+      </nav>
+
+      <!-- Desktop Controls: Language, Font Size, Light/Dark Mode -->
+      <div class="header-controls">
+        <div class="control-group" role="group" data-i18n-aria="controls.langLabel" aria-label="เลือกภาษา">
+          <button type="button" class="ctrl-btn" data-lang-btn="th" aria-pressed="true">TH</button>
+          <button type="button" class="ctrl-btn" data-lang-btn="en" aria-pressed="false">EN</button>
+        </div>
+
+        <div class="control-group" role="group" aria-label="Font size controls">
+          <button type="button" class="ctrl-btn" data-font-action="decrease" data-i18n-aria="controls.fontDecrease" data-i18n-title="controls.fontDecrease" aria-label="ลดขนาดตัวอักษร" title="ลดขนาดตัวอักษร">A-</button>
+          <button type="button" class="ctrl-btn font-scale-badge" data-font-action="reset" data-i18n-aria="controls.fontReset" data-i18n-title="controls.fontReset" aria-label="ขนาดตัวอักษรปกติ" title="ขนาดตัวอักษรปกติ">100%</button>
+          <button type="button" class="ctrl-btn" data-font-action="increase" data-i18n-aria="controls.fontIncrease" data-i18n-title="controls.fontIncrease" aria-label="เพิ่มขนาดตัวอักษร" title="เพิ่มขนาดตัวอักษร">A+</button>
+        </div>
+
+        <button type="button" class="theme-toggle" data-theme-toggle aria-label="สลับเป็นโหมดกลางคืน">
+          <span class="theme-icon" aria-hidden="true"></span>
+          <span class="theme-label">กลางวัน</span>
+        </button>
+      </div>
+
+      <!-- Mobile Menu Toggle -->
+      <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-expanded="false" aria-controls="mobileDrawer" data-i18n-aria="nav.menuToggle" aria-label="เปิด/ปิดเมนูนำทาง">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Navigation & Controls Drawer -->
+    <div class="mobile-drawer" id="mobileDrawer">
+      <ul class="mobile-nav-list">
+        <li><a href="#overview" data-i18n="nav.overview">ภาพรวมวิชา</a></li>
+        <li><a href="#syllabus" data-i18n="nav.syllabus">บทเรียน</a></li>
+        <li><a href="#prompt-lab" data-i18n="nav.lab">Prompt Lab</a></li>
+        <li><a href="#tools" data-i18n="nav.tools">เครื่องมือ</a></li>
+        <li><a href="#projects" data-i18n="nav.projects">โปรเจกต์</a></li>
+        <li><a href="#faq" data-i18n="nav.faq">คำถามที่พบบ่อย</a></li>
+      </ul>
+      <div class="mobile-controls">
+        <div class="control-group" role="group" data-i18n-aria="controls.langLabel" aria-label="เลือกภาษา">
+          <button type="button" class="ctrl-btn" data-lang-btn="th" aria-pressed="true">TH</button>
+          <button type="button" class="ctrl-btn" data-lang-btn="en" aria-pressed="false">EN</button>
+        </div>
+
+        <div class="control-group" role="group" aria-label="Font size controls">
+          <button type="button" class="ctrl-btn" data-font-action="decrease" data-i18n-aria="controls.fontDecrease" aria-label="ลดขนาดตัวอักษร">A-</button>
+          <button type="button" class="ctrl-btn font-scale-badge" data-font-action="reset" data-i18n-aria="controls.fontReset" aria-label="ขนาดตัวอักษรปกติ">100%</button>
+          <button type="button" class="ctrl-btn" data-font-action="increase" data-i18n-aria="controls.fontIncrease" aria-label="เพิ่มขนาดตัวอักษร">A+</button>
+        </div>
+
+        <button type="button" class="theme-toggle" data-theme-toggle aria-label="สลับเป็นโหมดกลางคืน">
+          <span class="theme-icon" aria-hidden="true"></span>
+          <span class="theme-label">กลางวัน</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Website Template Selector Bar -->
+    <div class="template-bar">
+      <div class="container template-bar-inner">
+        <span class="template-bar-label">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          <span data-i18n="controls.templateLabel">เลือกแบบ Template:</span>
+        </span>
+        <div class="template-pills" role="group" data-i18n-aria="controls.templateLabel" aria-label="เลือกแบบ Template:">
+          <button type="button" class="template-pill" data-template-btn="academic" aria-pressed="true">
+            <span class="template-swatch swatch-academic" aria-hidden="true"></span>
+            <span data-i18n="controls.templateAcademic">Clean Academic</span>
+          </button>
+          <button type="button" class="template-pill" data-template-btn="tech" aria-pressed="false">
+            <span class="template-swatch swatch-tech" aria-hidden="true"></span>
+            <span data-i18n="controls.templateTech">Modern Tech</span>
+          </button>
+          <button type="button" class="template-pill" data-template-btn="bento" aria-pressed="false">
+            <span class="template-swatch swatch-bento" aria-hidden="true"></span>
+            <span data-i18n="controls.templateBento">Cyber Bento</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="hero-badge">
+            <span class="hero-badge-dot" aria-hidden="true"></span>
+            <span data-i18n="hero.badge">VIBE-101 • Project-Based Learning</span>
+          </span>
+
+          <h1 class="hero-title">
+            <span data-i18n="hero.titlePre">AI Vibe Code:</span>
+            <span class="hero-title-highlight" data-i18n="hero.titleHighlight">เปลี่ยนไอเดียเป็นซอฟต์แวร์จริง</span>
+            <span data-i18n="hero.titlePost">ด้วยพลังการกำกับ AI</span>
+          </h1>
+
+          <p class="hero-subtitle" data-i18n="hero.subtitle">
+            เรียนรู้กระบวนการพัฒนาซอฟต์แวร์ยุคใหม่แบบ Human-in-the-Loop ตั้งแต่การวางสถาปัตยกรรม การเขียน Prompt เชิงวิศวกรรม การตรวจแก้บั๊ก ไปจนถึงการส่งมอบโปรดักต์ที่ใช้งานได้จริง
+          </p>
+
+          <div class="hero-actions">
+            <a href="#syllabus" class="btn btn-primary" data-i18n="hero.ctaPrimary">ดูแผนการเรียน (6 Modules)</a>
+            <a href="#prompt-lab" class="btn btn-secondary" data-i18n="hero.ctaSecondary">ทดลอง Vibe Prompt Lab</a>
+          </div>
+
+          <div class="hero-meta-grid">
+            <div class="meta-pill">
+              <span class="meta-pill-label" data-i18n="hero.metaDurationLabel">ระยะเวลาเรียน</span>
+              <span class="meta-pill-value" data-i18n="hero.metaDurationValue">6 สัปดาห์ (30 ชม.)</span>
+            </div>
+            <div class="meta-pill">
+              <span class="meta-pill-label" data-i18n="hero.metaLevelLabel">ระดับผู้เรียน</span>
+              <span class="meta-pill-value" data-i18n="hero.metaLevelValue">เริ่มต้น — กลาง</span>
+            </div>
+            <div class="meta-pill">
+              <span class="meta-pill-label" data-i18n="hero.metaFormatLabel">รูปแบบ</span>
+              <span class="meta-pill-value" data-i18n="hero.metaFormatValue">ปฏิบัติการ 100%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Visual Showcase: Editorial Illustration + Interactive Terminal -->
+        <aside class="hero-showcase" aria-label="Course Visual Showcase">
+          <div class="showcase-switcher" role="tablist">
+            <button type="button" class="showcase-tab is-active" role="tab" aria-selected="true" data-showcase-tab="illustration" data-i18n="hero.viewIllustration">ภาพประกอบ</button>
+            <button type="button" class="showcase-tab" role="tab" aria-selected="false" data-showcase-tab="terminal" data-i18n="hero.viewTerminal">Terminal จำลอง</button>
+          </div>
+
+          <figure class="illustration-card" id="heroIllustrationCard" style="margin: 0;">
+            <div class="illustration-media">
+              <img src="assets/images/hero-vibe-coding.jpg" data-i18n-alt="hero.illustrationAlt" alt="ภาพประกอบผู้เรียนทำงานร่วมกับผู้ช่วย AI เพื่อออกแบบโครงสร้างโค้ดและหน้าเว็บ" />
+            </div>
+            <figcaption class="illustration-caption">
+              <strong data-i18n="hero.illustrationTitle">Human + AI Co-Creation</strong>
+              <span data-i18n="hero.illustrationSub">ผู้เรียนเป็นผู้ออกแบบและตรวจสอบ โดยมี AI ช่วยเร่งความเร็ว</span>
+            </figcaption>
+          </figure>
+
+          <div class="terminal-card is-hidden" id="heroTerminalCard" aria-label="Vibe Coding Workflow Preview">
+            <div class="terminal-header">
+              <div class="terminal-dots" aria-hidden="true">
+                <span class="dot-red"></span>
+                <span class="dot-yellow"></span>
+                <span class="dot-green"></span>
+              </div>
+              <span class="terminal-title" data-i18n="hero.terminalTitle">vibe-workflow.sh</span>
+              <span style="width: 2.2rem;"></span>
+            </div>
+
+            <div class="terminal-tabs" role="tablist">
+              <button type="button" class="terminal-tab is-active" role="tab" aria-selected="true" data-terminal-tab="tab1" data-i18n="hero.tab1Label">1. Prompt</button>
+              <button type="button" class="terminal-tab" role="tab" aria-selected="false" data-terminal-tab="tab2" data-i18n="hero.tab2Label">2. Plan</button>
+              <button type="button" class="terminal-tab" role="tab" aria-selected="false" data-terminal-tab="tab3" data-i18n="hero.tab3Label">3. Ship</button>
+            </div>
+
+            <div class="terminal-body" id="terminalBody" role="tabpanel"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Course Overview & Learning Outcomes -->
+    <section id="overview" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow" data-i18n="overview.eyebrow">เกี่ยวกับรายวิชา</span>
+          <h2 class="section-title" data-i18n="overview.title">Vibe Coding ไม่ใช่แค่การพิมพ์สั่งแล้วรอลุ้น</h2>
+          <p class="section-desc" data-i18n="overview.desc">
+            รายวิชานี้ฝึกให้คุณเป็น "ผู้กำกับซอฟต์แวร์" ที่ใช้ AI เป็นคู่คิดในการสร้างงานได้อย่างรวดเร็ว แม่นยำ และปลอดภัย โดยยังเข้าใจโครงสร้างและควบคุมคุณภาพโค้ดได้ด้วยตนเอง
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+            </div>
+            <h3 class="card-title" data-i18n="overview.card1Title">Prompt-to-Architecture</h3>
+            <p class="card-text" data-i18n="overview.card1Text">ฝึกแปลงความต้องการทางธุรกิจและไอเดียให้เป็นสเปก โครงสร้างไฟล์ และ Prompt ที่ AI เข้าใจตรงกันตั้งแต่ครั้งแรก</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            </div>
+            <h3 class="card-title" data-i18n="overview.card2Title">Context &amp; Rules Mastery</h3>
+            <p class="card-text" data-i18n="overview.card2Text">เรียนรู้การป้อนบริบท โค้ดอ้างอิง และกฎการเขียนโค้ด เพื่อให้ AI สร้างผลลัพธ์ที่สม่ำเสมอตลอดทั้งโปรเจกต์</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+            </div>
+            <h3 class="card-title" data-i18n="overview.card3Title">Review &amp; Debug with AI</h3>
+            <p class="card-text" data-i18n="overview.card3Text">จับจุดผิดพลาดของโค้ดที่ AI สร้าง อ่าน Stack Trace วิเคราะห์สาเหตุ และสั่งแก้ไขอย่างเป็นระบบแทนการสุ่มแก้</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            </div>
+            <h3 class="card-title" data-i18n="overview.card4Title">Rapid UI/UX Prototyping</h3>
+            <p class="card-text" data-i18n="overview.card4Text">ออกแบบหน้าเว็บ Responsive ระบบธีม และลูกเล่นโต้ตอบด้วย HTML, CSS และ JavaScript ภายในเวลาอันสั้น</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            </div>
+            <h3 class="card-title" data-i18n="overview.card5Title">API &amp; Full-Stack Flow</h3>
+            <p class="card-text" data-i18n="overview.card5Text">เชื่อมต่อข้อมูลจริง REST API, JSON และการจัดเก็บสถานะ เพื่อยกระดับจากหน้าเว็บนิ่งเป็นเว็บแอปพลิเคชัน</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <h3 class="card-title" data-i18n="overview.card6Title">Security &amp; Quality Gate</h3>
+            <p class="card-text" data-i18n="overview.card6Text">ตรวจสอบช่องโหว่พื้นฐาน การจัดการคีย์ลับ (Secrets) และแนวทางทดสอบก่อนนำซอฟต์แวร์ขึ้นใช้งานจริง</p>
+          </article>
+        </div>
+
+        <div class="compare-banner">
+          <div class="compare-box">
+            <span class="compare-label" data-i18n="overview.compareOldLabel">การลองผิดลองถูกทั่วไป</span>
+            <h3 class="card-title" data-i18n="overview.compareOldTitle">Copy-Paste แบบไร้ทิศทาง</h3>
+            <p class="card-text" data-i18n="overview.compareOldText">สั่ง AI สั้นๆ ได้โค้ดมาแล้วรันไม่ได้ แก้ไปแก้มาจนโค้ดพังทั้งไฟล์ ไม่เข้าใจว่าส่วนไหนทำหน้าที่อะไร</p>
+          </div>
+          <div class="compare-box compare-box--highlight">
+            <span class="compare-label" data-i18n="overview.compareNewLabel">แนวทาง AI Vibe Code</span>
+            <h3 class="card-title" data-i18n="overview.compareNewTitle">Structured Vibe Engineering</h3>
+            <p class="card-text" data-i18n="overview.compareNewText">วางแผนทีละขั้น แบ่งโมดูลชัดเจน กำหนดเกณฑ์ตรวจรับ และให้ AI ช่วยเขียนพร้อมตรวจสอบคุณภาพร่วมกัน</p>
+          </div>
+        </div>
+
+        <div class="visual-banner">
+          <div class="visual-banner-img">
+            <img src="assets/images/vibe-workflow.jpg" data-i18n-alt="overview.workflowAlt" alt="ภาพประกอบขั้นตอนการทำงานแบบ 3 ระยะ: ร่างสเปก ตรวจสอบโค้ด และส่งมอบเว็บแอป" loading="lazy" />
+          </div>
+          <div class="visual-banner-body">
+            <h3 data-i18n="overview.workflowTitle">กระบวนการ 3 ขั้นตอน: Prompt → Verify → Ship</h3>
+            <p data-i18n="overview.workflowDesc">หัวใจของรายวิชาคือการวางแผนให้ชัดก่อนสั่งเขียนโค้ด จากนั้นตรวจสอบความถูกต้องด้วยสายตาและเครื่องมือทดสอบ ก่อนเผยแพร่ผลงานจริง</p>
+            <ul class="visual-checklist">
+              <li data-i18n="overview.workflowPoint1">1. Blueprint &amp; Prompt — กำหนดเป้าหมาย โครงสร้างไฟล์ และข้อจำกัดให้ชัดเจน</li>
+              <li data-i18n="overview.workflowPoint2">2. Inspect &amp; Refine — อ่านทำความเข้าใจโค้ด ตรวจจุดผิดพลาด และปรับปรุงร่วมกับ AI</li>
+              <li data-i18n="overview.workflowPoint3">3. Test &amp; Deploy — ทดสอบบนหลายขนาดหน้าจอและเผยแพร่ขึ้นระบบจริง</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Course Syllabus Section -->
+    <section id="syllabus" class="section section--alt">
+      <div class="container">
+        <div class="syllabus-toolbar">
+          <div class="section-header" style="margin-bottom: 0;">
+            <span class="section-eyebrow" data-i18n="syllabus.eyebrow">แผนการเรียน 6 สัปดาห์</span>
+            <h2 class="section-title" data-i18n="syllabus.title">โครงสร้างเนื้อหารายวิชา (Curriculum)</h2>
+            <p class="section-desc" data-i18n="syllabus.desc">ออกแบบให้เรียนจากพื้นฐานความคิดสู่การลงมือสร้างโปรเจกต์จริงทีละขั้น คลิกแต่ละบทเรียนเพื่อดูหัวข้อและกิจกรรมปฏิบัติการ</p>
+          </div>
+
+          <div class="syllabus-actions">
+            <button type="button" class="btn btn-secondary btn-sm" id="expandAllBtn" data-i18n="syllabus.expandAll">เปิดดูทั้งหมด</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="collapseAllBtn" data-i18n="syllabus.collapseAll">พับเก็บทั้งหมด</button>
+          </div>
+        </div>
+
+        <div class="accordion-list" id="syllabusList"></div>
+      </div>
+    </section>
+
+    <!-- Interactive Vibe Prompt Lab -->
+    <section id="prompt-lab" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow" data-i18n="lab.eyebrow">ทดลองเปรียบเทียบ</span>
+          <h2 class="section-title" data-i18n="lab.title">Interactive Vibe Prompt Lab</h2>
+          <p class="section-desc" data-i18n="lab.desc">ลองเลือกสถานการณ์ด้านล่างเพื่อดูความแตกต่างระหว่าง Prompt ที่คลุมเครือ กับ Prompt แบบ Vibe Engineering ที่ให้ผลลัพธ์แม่นยำกว่า</p>
+        </div>
+
+        <div class="lab-shell">
+          <div class="lab-tabs" id="labTabs" role="tablist"></div>
+
+          <div class="lab-compare">
+            <div class="prompt-box prompt-box--weak">
+              <div class="prompt-box-head">
+                <span data-i18n="lab.weakTitle">Prompt ที่คลุมเครือ (มักได้ผลลัพธ์ไม่ตรงใจ)</span>
+                <span aria-hidden="true">✕</span>
+              </div>
+              <p class="prompt-quote" id="labWeakPrompt"></p>
+              <p class="prompt-note" id="labWeakNote"></p>
+            </div>
+
+            <div class="prompt-box prompt-box--strong">
+              <div class="prompt-box-head">
+                <span data-i18n="lab.strongTitle">Structured Vibe Prompt (แนะนำ)</span>
+                <span aria-hidden="true">✓</span>
+              </div>
+              <p class="prompt-quote" id="labStrongPrompt"></p>
+              <p class="prompt-note" id="labStrongNote"></p>
+            </div>
+          </div>
+
+          <div class="lab-output">
+            <span class="lab-output-label" data-i18n="lab.outputLabel">ตัวอย่างผลลัพธ์และโครงสร้างที่ AI สร้างให้:</span>
+            <pre id="labOutput"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tech Stack & Tools -->
+    <section id="tools" class="section section--alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow" data-i18n="tools.eyebrow">เครื่องมือและเทคโนโลยี</span>
+          <h2 class="section-title" data-i18n="tools.title">Tech Stack ที่ใช้ในรายวิชา</h2>
+          <p class="section-desc" data-i18n="tools.desc">เลือกใช้เครื่องมือที่เข้าถึงได้ง่าย มีแพ็กเกจฟรีสำหรับผู้เรียน และใช้งานได้จริงในสายงานพัฒนาซอฟต์แวร์ยุคปัจจุบัน</p>
+        </div>
+
+        <div class="grid-2" id="toolsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Capstone Projects & Grading -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow" data-i18n="projects.eyebrow">ผลงานและเกณฑ์การประเมิน</span>
+          <h2 class="section-title" data-i18n="projects.title">ตัวอย่างโปรเจกต์จบ &amp; สัดส่วนคะแนน</h2>
+          <p class="section-desc" data-i18n="projects.desc">ตลอดรายวิชาผู้เรียนจะได้ลงมือสร้างชิ้นงานจริงที่นำไปต่อยอดเป็นพอร์ตโฟลิโอหรือใช้งานได้ทันที</p>
+        </div>
+
+        <div class="visual-banner" style="margin-top: 0; margin-bottom: 1.75rem;">
+          <div class="visual-banner-body">
+            <h3 data-i18n="projects.showcaseTitle">จากไอเดียในห้องเรียนสู่โปรดักต์ที่ใช้งานได้จริง</h3>
+            <p data-i18n="projects.showcaseDesc">ผู้เรียนทุกคนจะได้พัฒนาโปรเจกต์จบที่รองรับทั้งเดสก์ท็อปและมือถือ พร้อมเอกสารอธิบาย Prompt และสถาปัตยกรรมที่ใช้ออกแบบ</p>
+            <ul class="visual-checklist">
+              <li data-i18n="projects.showcasePoint1">ออกแบบ Responsive รองรับหน้าจอมือถือ แท็บเล็ต และคอมพิวเตอร์</li>
+              <li data-i18n="projects.showcasePoint2">มีระบบจัดการข้อมูลหรือลูกเล่นโต้ตอบที่ผู้ใช้ทดสอบได้จริง</li>
+              <li data-i18n="projects.showcasePoint3">ผ่านการตรวจทานโค้ดและนำเสนอแนวคิด Human-in-the-Loop</li>
+            </ul>
+          </div>
+          <div class="visual-banner-img">
+            <img src="assets/images/capstone-showcase.jpg" data-i18n-alt="projects.showcaseAlt" alt="ภาพประกอบตัวอย่างโปรเจกต์จบแบบ Responsive ทั้งบนแล็ปท็อปและแท็บเล็ต" loading="lazy" />
+          </div>
+        </div>
+
+        <div class="grid-3" id="projectsGrid"></div>
+
+        <div class="grading-card">
+          <h3 class="card-title" data-i18n="projects.gradingTitle">สัดส่วนการวัดผลรายวิชา (100%)</h3>
+          <div class="grading-list" id="gradingList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="section section--alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow" data-i18n="faq.eyebrow">คำถามที่พบบ่อย</span>
+          <h2 class="section-title" data-i18n="faq.title">ข้อสงสัยก่อนเริ่มเรียน</h2>
+          <p class="section-desc" data-i18n="faq.desc">คำตอบสำหรับคำถามยอดนิยมเกี่ยวกับพื้นฐานที่ต้องมี เครื่องมือ และรูปแบบการเรียน</p>
+        </div>
+
+        <div class="accordion-list" id="faqList"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-meta" data-i18n="footer.brandNote">รายวิชา AI Vibe Code — เอกสารต้นแบบเว็บไซต์เพื่อการศึกษาและฝึกปฏิบัติ</div>
+      <div class="footer-links">
+        <a href="#syllabus" data-i18n="footer.jumpSyllabus">แผนการเรียน</a>
+        <a href="#prompt-lab" data-i18n="footer.jumpLab">Prompt Lab</a>
+        <a href="#top" data-i18n="footer.backToTop">กลับขึ้นด้านบน ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
