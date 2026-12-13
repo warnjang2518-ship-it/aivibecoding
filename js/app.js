@@ -200,6 +200,9 @@
     renderTools();
     renderProjects();
     renderFaq();
+    if (window.VibeChatbot && typeof window.VibeChatbot.refreshLanguage === 'function') {
+      window.VibeChatbot.refreshLanguage();
+    }
   }
 
   function renderTerminal() {

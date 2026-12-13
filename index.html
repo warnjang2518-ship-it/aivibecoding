@@ -446,7 +446,44 @@
     </div>
   </footer>
 
+  <!-- Offline Website-Only Q&A Chatbot (Bottom-Right Corner) -->
+  <div class="chatbot-root" id="vibeChatbot">
+    <section class="chatbot-panel is-hidden" id="chatbotPanel" role="dialog" aria-labelledby="chatbotTitle">
+      <div class="chatbot-head">
+        <div class="chatbot-head-info">
+          <h2 class="chatbot-title" id="chatbotTitle">ผู้ช่วยรายวิชา AI Vibe Code</h2>
+          <span class="chatbot-status">
+            <span class="chatbot-status-dot" aria-hidden="true"></span>
+            <span id="chatbotStatusText">Offline • อ้างอิงข้อมูลในหน้าเว็บเท่านั้น</span>
+          </span>
+        </div>
+        <div class="chatbot-head-actions">
+          <button type="button" class="chatbot-icon-btn" id="chatbotClearBtn" aria-label="ล้างแชท" title="ล้างแชท">↺</button>
+          <button type="button" class="chatbot-icon-btn" id="chatbotCloseBtn" aria-label="ปิดหน้าต่างแชท" title="ปิดหน้าต่างแชท">✕</button>
+        </div>
+      </div>
+
+      <div class="chatbot-messages" id="chatbotMessages" aria-live="polite"></div>
+
+      <div class="chatbot-chips" id="chatbotChips"></div>
+
+      <form class="chatbot-form" id="chatbotForm">
+        <label class="sr-only" for="chatbotInput">Chat message</label>
+        <input type="text" class="chatbot-input" id="chatbotInput" placeholder="ถามเกี่ยวกับบทเรียน คะแนน เครื่องมือ..." autocomplete="off" />
+        <button type="submit" class="chatbot-send" id="chatbotSendBtn">ส่ง</button>
+      </form>
+    </section>
+
+    <button type="button" class="chatbot-fab" id="chatbotFab" aria-expanded="false" aria-controls="chatbotPanel" aria-label="เปิดหน้าต่างถาม-ตอบข้อมูลรายวิชา AI Vibe Code">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+      </svg>
+      <span id="chatbotFabText">ถาม-ตอบรายวิชา</span>
+    </button>
+  </div>
+
   <script src="js/i18n.js"></script>
+  <script src="js/chatbot.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

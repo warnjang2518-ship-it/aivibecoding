@@ -326,6 +326,26 @@ window.I18N_DATA = {
       backToTop: 'กลับขึ้นด้านบน ↑',
       jumpSyllabus: 'แผนการเรียน',
       jumpLab: 'Prompt Lab'
+    },
+    chatbot: {
+      fabLabel: 'ถาม-ตอบรายวิชา',
+      fabAria: 'เปิดหน้าต่างถาม-ตอบข้อมูลรายวิชา AI Vibe Code',
+      title: 'ผู้ช่วยรายวิชา AI Vibe Code',
+      status: 'Offline • อ้างอิงข้อมูลในหน้าเว็บเท่านั้น',
+      clearLabel: 'ล้างแชท',
+      closeLabel: 'ปิดหน้าต่างแชท',
+      placeholder: 'ถามเกี่ยวกับบทเรียน คะแนน เครื่องมือ...',
+      sendLabel: 'ส่ง',
+      welcome: 'สวัสดีครับ! ผมเป็นผู้ช่วยแบบ Offline ที่ตอบคำถามจากข้อมูลในเว็บไซต์รายวิชา AI Vibe Code เท่านั้น\nลองถามเกี่ยวกับเนื้อหา 6 Modules, ระยะเวลาเรียน, เครื่องมือ, สัดส่วนคะแนน หรือกดเลือกคำถามด้านล่างได้เลยครับ',
+      outOfScope: 'ขออภัยครับ ผมทำงานแบบ Offline และตอบได้เฉพาะข้อมูลที่ปรากฏอยู่ในเว็บไซต์รายวิชา AI Vibe Code เท่านั้น\n\nหัวข้อที่สอบถามได้:\n• ภาพรวมวิชา และขั้นตอน Prompt → Verify → Ship\n• แผนการเรียน 6 Modules และปฏิบัติการ\n• เครื่องมือที่ใช้ (Tech Stack) และ Prompt Lab\n• ตัวอย่างโปรเจกต์จบ และสัดส่วนคะแนน (40/20/40)\n• พื้นฐานที่ต้องมี ค่าใช้จ่าย และการใช้งานเว็บ (ธีม/ภาษา/ขนาดตัวอักษร/Template)',
+      jumpLabel: 'ดูส่วนนี้ในหน้าเว็บ →',
+      quickQuestions: [
+        'วิชานี้เรียนอะไรบ้าง?',
+        'ต้องเขียนโค้ดเป็นมาก่อนไหม?',
+        'สัดส่วนคะแนนคิดยังไง?',
+        'ใช้เครื่องมืออะไรบ้าง เสียเงินไหม?',
+        'ปรับธีม ภาษา และขนาดตัวอักษรยังไง?'
+      ]
     }
   },
 
@@ -652,6 +672,26 @@ window.I18N_DATA = {
       backToTop: 'Back to top ↑',
       jumpSyllabus: 'Curriculum',
       jumpLab: 'Prompt Lab'
+    },
+    chatbot: {
+      fabLabel: 'Course Q&A',
+      fabAria: 'Open offline AI Vibe Code course Q&A chatbot',
+      title: 'AI Vibe Code Assistant',
+      status: 'Offline • Website Info Only',
+      clearLabel: 'Clear chat',
+      closeLabel: 'Close chat',
+      placeholder: 'Ask about modules, grading, tools...',
+      sendLabel: 'Send',
+      welcome: 'Hello! I am an offline assistant that answers strictly from the information on this AI Vibe Code course website.\nAsk me about the 6 modules, duration, tools, grading breakdown, or pick a quick question below.',
+      outOfScope: 'Sorry, I run completely offline and can only answer questions based on the content of this AI Vibe Code course website.\n\nTopics you can ask about:\n• Course overview & Prompt → Verify → Ship workflow\n• 6-week syllabus & hands-on labs\n• Tech stack, Prompt Lab & sample projects\n• Assessment breakdown (40% / 20% / 40%)\n• Prerequisites, tool costs & website controls (Theme, TH/EN, Font size, Templates)',
+      jumpLabel: 'View section on page →',
+      quickQuestions: [
+        'What does this course cover?',
+        'Do I need prior coding experience?',
+        'How is the course graded?',
+        'What tools are used and are they free?',
+        'How do themes, languages, and font size work?'
+      ]
     }
   }
 };
