@@ -62,7 +62,11 @@
     if (modMatch) {
       var idx = parseInt(modMatch[1], 10) - 1;
       var modAns = formatModuleAnswer(dict, idx);
-      if (modAns) return modAns;
+      if (modAns) {
+        modAns.topicId = 'module_' + (idx + 1);
+        modAns.answered = true;
+        return modAns;
+      }
     }
 
     // 2. Score website-only topic intents
@@ -260,17 +264,20 @@
     }
 
     if (bestIntent && bestScore > 0) {
-      return bestIntent.respond();
+      var matched = bestIntent.respond();
+      matched.topicId = bestIntent.id;
+      matched.answered = true;
+      return matched;
     }
 
     // 3. Greeting check only when no topic matched
     var greetingKeywords = ['สวัสดี', 'หวัดดี', 'ดีครับ', 'ดีค่ะ', 'hello', 'hi', 'hey', 'ช่วย', 'help'];
     if (scoreKeywords(q, greetingKeywords) > 0) {
-      return { text: dict.chatbot.welcome, href: null };
+      return { text: dict.chatbot.welcome, href: null, topicId: 'greeting', answered: true };
     }
 
     // 4. Strict out-of-scope fallback (website-only policy)
-    return { text: dict.chatbot.outOfScope, href: null };
+    return { text: dict.chatbot.outOfScope, href: null, topicId: 'out_of_scope', answered: false };
   }
 
   function renderMessages() {
@@ -362,6 +369,10 @@
     var reply = buildAnswer(trimmed);
     messages.push({ role: 'bot', text: reply.text, href: reply.href });
     renderMessages();
+
+    if (window.VibeSheetsSync && typeof window.VibeSheetsSync.logChatbot === 'function') {
+      window.VibeSheetsSync.logChatbot(trimmed, reply.topicId, reply.answered);
+    }
   }
 
   function setOpen(open) {

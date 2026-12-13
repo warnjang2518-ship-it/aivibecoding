@@ -57,6 +57,7 @@
           <li><a href="#tools" data-i18n="nav.tools">เครื่องมือ</a></li>
           <li><a href="#projects" data-i18n="nav.projects">โปรเจกต์</a></li>
           <li><a href="#faq" data-i18n="nav.faq">คำถามที่พบบ่อย</a></li>
+          <li><a href="#register" data-i18n="nav.register">ลงทะเบียน</a></li>
         </ul>
       </nav>
 
@@ -98,6 +99,7 @@
         <li><a href="#tools" data-i18n="nav.tools">เครื่องมือ</a></li>
         <li><a href="#projects" data-i18n="nav.projects">โปรเจกต์</a></li>
         <li><a href="#faq" data-i18n="nav.faq">คำถามที่พบบ่อย</a></li>
+        <li><a href="#register" data-i18n="nav.register">ลงทะเบียน</a></li>
       </ul>
       <div class="mobile-controls">
         <div class="control-group" role="group" data-i18n-aria="controls.langLabel" aria-label="เลือกภาษา">
@@ -433,6 +435,112 @@
         <div class="accordion-list" id="faqList"></div>
       </div>
     </section>
+
+    <!-- Automatic Google Sheets Data Collection & QR Share Section -->
+    <section id="register" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow" data-i18n="collect.eyebrow">ระบบเก็บข้อมูลอัตโนมัติ</span>
+          <h2 class="section-title" data-i18n="collect.title">ลงทะเบียนเรียน &amp; บันทึกสู่ Google Sheet</h2>
+          <p class="section-desc" data-i18n="collect.desc">ส่งข้อมูลผู้สนใจเรียน คำถามจาก Chatbot และสถิติการใช้งานเข้า Google Sheet อัตโนมัติ (รองรับคิว Offline และซิงค์ทันทีเมื่อออนไลน์)</p>
+        </div>
+
+        <div class="collect-grid">
+          <div class="card">
+            <h3 class="card-title" data-i18n="collect.formTitle">แบบฟอร์มลงทะเบียน / สอบถามรายวิชา</h3>
+            <form id="registerForm" class="form-grid" style="margin-top: 1rem;">
+              <div class="form-grid form-grid-2">
+                <div class="form-field">
+                  <label for="regName" data-i18n="collect.nameLabel">ชื่อ - นามสกุล</label>
+                  <input id="regName" type="text" class="form-control" required data-i18n-placeholder="collect.namePlaceholder" placeholder="เช่น สมชาย ใจดี" />
+                </div>
+                <div class="form-field">
+                  <label for="regEmail" data-i18n="collect.emailLabel">อีเมลติดต่อ</label>
+                  <input id="regEmail" type="email" class="form-control" required data-i18n-placeholder="collect.emailPlaceholder" placeholder="name@example.com" />
+                </div>
+              </div>
+
+              <div class="form-grid form-grid-2">
+                <div class="form-field">
+                  <label for="regLevel" data-i18n="collect.levelLabel">ระดับพื้นฐานการเขียนโค้ด</label>
+                  <select id="regLevel" class="form-control">
+                    <option value="Beginner" data-i18n="collect.levelBeginner">เริ่มต้น (ไม่เคยเขียนโค้ดมาก่อน)</option>
+                    <option value="Intermediate" data-i18n="collect.levelIntermediate">ปานกลาง (เคยเขียนเว็บหรือโค้ดพื้นฐาน)</option>
+                    <option value="Advanced" data-i18n="collect.levelAdvanced">มีประสบการณ์ (ใช้ AI ช่วยเร่งงาน)</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label for="regTopic" data-i18n="collect.topicLabel">หัวข้อที่สนใจเป็นพิเศษ</label>
+                  <select id="regTopic" class="form-control">
+                    <option value="Prompt-to-Architecture" data-i18n="collect.topicPrompt">Prompt-to-Architecture</option>
+                    <option value="Rapid UI & Accessibility" data-i18n="collect.topicUi">Rapid UI &amp; Accessibility</option>
+                    <option value="Debugging & Code Review" data-i18n="collect.topicDebug">Debugging &amp; Code Review</option>
+                    <option value="APIs & Full-Stack Workflow" data-i18n="collect.topicFullstack">APIs &amp; Full-Stack Workflow</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label for="regGoal" data-i18n="collect.goalLabel">เป้าหมายหรือคำถามเพิ่มเติม</label>
+                <textarea id="regGoal" class="form-control" data-i18n-placeholder="collect.goalPlaceholder" placeholder="อยากสร้างโปรเจกต์อะไรในรายวิชานี้..."></textarea>
+              </div>
+
+              <label class="auto-sync-toggle">
+                <input type="checkbox" id="autoSyncCheckbox" checked />
+                <span data-i18n="collect.autoSyncLabel">เปิดใช้งานการเก็บข้อมูลอัตโนมัติ (บันทึกคำถาม Chatbot และกิจกรรมสำคัญลง Google Sheet เมื่อออนไลน์)</span>
+              </label>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary" data-i18n="collect.submitBtn">บันทึกข้อมูลอัตโนมัติ</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="syncNowBtn" data-i18n="collect.syncNowBtn">ซิงค์คิวตอนนี้</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="exportCsvBtn" data-i18n="collect.exportCsvBtn">ดาวน์โหลด CSV สำรอง</button>
+              </div>
+            </form>
+
+            <div class="sync-feedback is-hidden" id="collectFeedback" role="status"></div>
+
+            <div class="sync-status-bar">
+              <span class="sync-pill">
+                <span class="sync-dot" id="syncStatusDot" aria-hidden="true"></span>
+                <span id="syncStatusText">เชื่อมต่อ Google Sheet พร้อมซิงค์อัตโนมัติ</span>
+              </span>
+              <span id="syncCountsText">คิวรอซิงค์: 0 รายการ • ส่งสำเร็จแล้ว: 0 รายการ</span>
+            </div>
+
+            <details class="sheet-config-details">
+              <summary data-i18n="collect.configSummary">ตั้งค่าการเชื่อมต่อ Google Apps Script (Sheet ID: 1A3gxsFRBJW8v_v6evwhoORvFKnV2O3AJY3bP_ahHd8k)</summary>
+              <div class="sheet-config-body">
+                <div>
+                  <div style="font-size: 0.82rem; font-weight: 700; margin-bottom: 0.3rem;" data-i18n="collect.sheetIdLabel">Google Sheet ID ปลายทาง:</div>
+                  <div class="sheet-id-chip">1A3gxsFRBJW8v_v6evwhoORvFKnV2O3AJY3bP_ahHd8k</div>
+                </div>
+                <div class="form-field">
+                  <label for="sheetWebAppUrlInput" data-i18n="collect.webAppLabel">Google Apps Script Web App URL (วางลิงก์หลัง Deploy Code.gs):</label>
+                  <input id="sheetWebAppUrlInput" type="url" class="form-control" data-i18n-placeholder="collect.webAppPlaceholder" placeholder="https://script.google.com/macros/s/.../exec" />
+                </div>
+                <div class="form-actions">
+                  <button type="button" class="btn btn-secondary btn-sm" id="saveWebAppUrlBtn" data-i18n="collect.saveUrlBtn">บันทึก URL</button>
+                  <button type="button" class="btn btn-secondary btn-sm" id="testWebAppUrlBtn" data-i18n="collect.testUrlBtn">ทดสอบการเชื่อมต่อ</button>
+                </div>
+              </div>
+            </details>
+          </div>
+
+          <aside class="card qr-card">
+            <h3 class="card-title" data-i18n="collect.qrTitle">QR Code เปิดเว็บไซต์รายวิชา</h3>
+            <p class="card-text" data-i18n="collect.qrDesc">สแกนเพื่อเปิดหน้าเว็บไซต์ AI Vibe Code บนมือถือหรือแชร์ให้ผู้เรียน</p>
+            <div class="qr-image-wrap">
+              <img src="aivibecoding-qr.png" data-i18n-alt="collect.qrAlt" alt="QR Code สำหรับเปิดเว็บไซต์ https://warnjang2518-ship-it.github.io/aivibecoding/" />
+            </div>
+            <div class="qr-url">https://warnjang2518-ship-it.github.io/aivibecoding/</div>
+            <div class="form-actions" style="justify-content: center;">
+              <a href="aivibecoding-qr.png" download="aivibecoding-qr.png" class="btn btn-secondary btn-sm" data-i18n="collect.qrDownloadPng">ดาวน์โหลด PNG</a>
+              <a href="aivibecoding-qr.svg" download="aivibecoding-qr.svg" class="btn btn-secondary btn-sm" data-i18n="collect.qrDownloadSvg">ดาวน์โหลด SVG</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
@@ -483,6 +591,7 @@
   </div>
 
   <script src="js/i18n.js"></script>
+  <script src="js/sheets-sync.js"></script>
   <script src="js/chatbot.js"></script>
   <script src="js/app.js"></script>
 </body>

@@ -193,6 +193,13 @@
       }
     });
 
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(function (el) {
+      var val = resolvePath(dict, el.getAttribute('data-i18n-placeholder'));
+      if (typeof val === 'string') {
+        el.setAttribute('placeholder', val);
+      }
+    });
+
     updateThemeButtons();
     renderTerminal();
     renderSyllabus();
@@ -202,6 +209,9 @@
     renderFaq();
     if (window.VibeChatbot && typeof window.VibeChatbot.refreshLanguage === 'function') {
       window.VibeChatbot.refreshLanguage();
+    }
+    if (window.VibeSheetsSync && typeof window.VibeSheetsSync.refreshLanguage === 'function') {
+      window.VibeSheetsSync.refreshLanguage();
     }
   }
 
@@ -518,7 +528,11 @@
 
     document.querySelectorAll('[data-template-btn]').forEach(function (btn) {
       btn.addEventListener('click', function () {
-        applyTemplate(btn.getAttribute('data-template-btn'));
+        var tpl = btn.getAttribute('data-template-btn');
+        applyTemplate(tpl);
+        if (window.VibeSheetsSync && typeof window.VibeSheetsSync.logActivity === 'function') {
+          window.VibeSheetsSync.logActivity('template_switch', tpl);
+        }
       });
     });
 
