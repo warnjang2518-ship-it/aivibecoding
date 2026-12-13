@@ -12,6 +12,7 @@ window.I18N_DATA = {
       tools: 'เครื่องมือ',
       projects: 'โปรเจกต์',
       faq: 'คำถามที่พบบ่อย',
+      quiz: 'แบบทดสอบ',
       register: 'ลงทะเบียน',
       menuToggle: 'เปิด/ปิดเมนูนำทาง'
     },
@@ -374,6 +375,176 @@ window.I18N_DATA = {
       qrDownloadPng: 'ดาวน์โหลด PNG',
       qrDownloadSvg: 'ดาวน์โหลด SVG'
     },
+    quiz: {
+      eyebrow: 'แบบทดสอบวัดความเข้าใจ (10 ข้อ)',
+      title: 'แบบทดสอบรายวิชา AI Vibe Code & รายงานผลคะแนน',
+      desc: 'กรอกข้อมูลผู้เรียนและทำแบบทดสอบครบทั้ง 10 ข้อ เพื่อดูรายงานผลคะแนนในภาพรวม รายข้อ พร้อมคำอธิบายเฉลย และบันทึกผลเข้า Google Sheet อัตโนมัติ',
+      learnerTitle: '1. ข้อมูลผู้เรียนก่อนทำแบบทดสอบ',
+      nameLabel: 'ชื่อ - นามสกุล *',
+      namePlaceholder: 'เช่น สมหญิง ใจดี',
+      studentIdLabel: 'รหัสผู้เรียน / กลุ่มเรียน',
+      studentIdPlaceholder: 'เช่น VIBE-001 หรือ กลุ่ม A',
+      emailLabel: 'อีเมลผู้เรียน *',
+      emailPlaceholder: 'student@example.com',
+      levelLabel: 'ระดับพื้นฐาน',
+      levelBeginner: 'เริ่มต้น',
+      levelIntermediate: 'ปานกลาง',
+      levelAdvanced: 'มีประสบการณ์',
+      questionsTitle: '2. แบบทดสอบความรู้ (จำนวน 10 ข้อ)',
+      answeredLabel: 'ทำไปแล้ว:',
+      ofTenSuffix: 'ข้อ',
+      questionPrefix: 'ข้อที่',
+      submitBtn: 'ส่งคำตอบและดูรายงานคะแนน',
+      resetBtn: 'ล้างคำตอบทั้งหมด',
+      missingInfoMsg: 'กรุณากรอกชื่อ-นามสกุล และอีเมลผู้เรียนให้ครบถ้วนก่อนส่งคำตอบ',
+      incompletePrefix: 'กรุณาตอบให้ครบทั้ง 10 ข้อ (ยังขาดข้อ:',
+      reportTitle: '3. รายงานผลคะแนนภาพรวมและรายข้อ',
+      learnerLabel: 'ผู้เรียน:',
+      idLabel: 'รหัส/กลุ่ม:',
+      submittedAtLabel: 'เวลาส่ง:',
+      overallScoreLabel: 'คะแนนรวม',
+      percentLabel: 'ร้อยละ',
+      statusLabel: 'ผลการประเมิน',
+      statusExcellent: 'ดีเยี่ยม (ผ่านเกณฑ์)',
+      statusPass: 'ผ่านเกณฑ์',
+      statusReview: 'ควรทบทวนเพิ่มเติม',
+      correctCountLabel: 'ตอบถูก / ผิด',
+      recommendationPrefix: 'คำแนะนำ:',
+      recExcellent: 'เข้าใจแนวคิด AI Vibe Engineering ครบถ้วน พร้อมต่อยอดสู่ Capstone Project แล้ว',
+      recPass: 'ผ่านเกณฑ์พื้นฐาน แนะนำทบทวนข้อที่ตอบผิดเพื่อเสริมความแม่นยำในการกำกับโค้ด',
+      recReview: 'แนะนำทบทวน Module ที่ยังตอบผิดในแผนการเรียน แล้วลองทำแบบทดสอบอีกครั้ง',
+      printBtn: 'พิมพ์ / บันทึก PDF รายงาน',
+      retakeBtn: 'ทำแบบทดสอบใหม่อีกครั้ง',
+      syncSavedNote: 'บันทึกผลคะแนนภาพรวมและรายข้อเข้าคิว Google Sheet (แท็บ QuizResults) แล้ว',
+      itemReportTitle: 'รายงานผลคะแนนรายข้อ (10 ข้อ)',
+      badgeCorrect: '✓ ถูกต้อง (1/1)',
+      badgeWrong: '✕ ไม่ถูกต้อง (0/1)',
+      yourAnswerLabel: 'คำตอบของคุณ:',
+      correctAnswerLabel: 'เฉลยที่ถูกต้อง:',
+      explanationLabel: 'คำอธิบาย:',
+      questions: [
+        {
+          topic: 'Module 01 • Mindset',
+          q: 'หลักคิด "Human-in-the-Loop" ในแนวทาง AI Vibe Code หมายถึงข้อใด?',
+          options: [
+            'ให้ AI เขียนโค้ดทั้งหมดแล้วนำไปใช้งานจริงทันทีโดยไม่ต้องอ่าน',
+            'ผู้เรียนทำหน้าที่ออกแบบโครงสร้าง กำกับทิศทาง และตรวจสอบคุณภาพโค้ดร่วมกับ AI',
+            'ห้ามใช้ AI ช่วยเขียนโค้ด ต้องพิมพ์ทุกบรรทัดด้วยตนเองเท่านั้น',
+            'ก๊อปปี้โค้ดจากอินเทอร์เน็ตมาวางรวมกันจนกว่าจะรันผ่าน'
+          ],
+          correct: 1,
+          explain: 'AI Vibe Code เน้นให้มนุษย์เป็น "ผู้กำกับซอฟต์แวร์" ที่วางสถาปัตยกรรมและตรวจทานผลลัพธ์ของ AI อย่างมีระบบ'
+        },
+        {
+          topic: 'Module 01 • Prompting',
+          q: 'องค์ประกอบใดช่วยให้ Prompt สำหรับงานพัฒนาซอฟต์แวร์ได้ผลแม่นยำตั้งแต่รอบแรก?',
+          options: [
+            'พิมพ์คำสั่งสั้นที่สุดเท่าที่จะทำได้ เช่น "สร้างเว็บสวยๆ"',
+            'ไม่ระบุเทคโนโลยีเพื่อให้ AI เดาเอาเองทั้งหมด',
+            'ระบุ Role, Context, Constraints และเกณฑ์ตรวจรับ (Acceptance Criteria) ให้ชัดเจน',
+            'พิมพ์คำสั่งซ้ำประโยคเดิมหลายๆ ครั้งในข้อความเดียว'
+          ],
+          correct: 2,
+          explain: 'การกำหนดบริบท โครงสร้างไฟล์ ข้อจำกัด และเกณฑ์ที่ต้องการ ช่วยลดการเดาของ AI และลดการแก้ไขซ้ำ'
+        },
+        {
+          topic: 'Module 02 • AI Tools',
+          q: 'จุดเด่นของ Agentic Workflow ใน AI Code Editor สมัยใหม่คือข้อใด?',
+          options: [
+            'แก้ไขได้เฉพาะข้อความในช่องค้นหาของเบราว์เซอร์เท่านั้น',
+            'สามารถวางแผน แก้ไขหลายไฟล์ประสานกัน และรันคำสั่งตรวจสอบได้',
+            'ทำงานได้เฉพาะเมื่อไม่มีไฟล์โค้ดในโปรเจกต์เลย',
+            'แทนที่เบราว์เซอร์และระบบฐานข้อมูลทั้งหมดได้โดยไม่ต้อง Deploy'
+          ],
+          correct: 1,
+          explain: 'โหมด Agent ช่วยวางแผน แก้ไขหลายไฟล์พร้อมกัน และทดสอบผลลัพธ์ในเวิร์กสเปซได้อย่างต่อเนื่อง'
+        },
+        {
+          topic: 'Module 02 • Rules & Context',
+          q: 'ไฟล์ Rules / Instructions ในเวิร์กสเปซมีประโยชน์หลักอย่างไร?',
+          options: [
+            'ใช้เก็บภาพพื้นหลังของหน้าจอคอมพิวเตอร์',
+            'ช่วยบังคับมาตรฐานการเขียนโค้ดและข้อกำหนดของโปรเจกต์ให้ AI ทำตามสม่ำเสมอ',
+            'ใช้ลบประวัติการสนทนาทั้งหมดอัตโนมัติ',
+            'ใช้แปลงไฟล์ HTML ให้กลายเป็นไฟล์ PDF'
+          ],
+          correct: 1,
+          explain: 'Rules / Instructions ช่วยคุมสไตล์ โครงสร้าง และกฎความปลอดภัยให้สอดคล้องกันตลอดทั้งโปรเจกต์'
+        },
+        {
+          topic: 'Module 03 • UI & Accessibility',
+          q: 'หากต้องการทำฟังก์ชัน "ปรับขนาดตัวอักษรทั้งเว็บไซต์" โดยไม่ให้เลย์เอาต์พัง ควรกำหนดขนาดด้วยหน่วยใดเป็นหลัก?',
+          options: [
+            'ใช้หน่วย px ตายตัวกับทุกองค์ประกอบ',
+            'ใช้หน่วย rem ที่อ้างอิงกับ font-size ของแท็ก <html>',
+            'ใช้รูปภาพแทนข้อความทั้งหมดในหน้าเว็บ',
+            'ใช้หน่วย pt สำหรับงานสิ่งพิมพ์เท่านั้น'
+          ],
+          correct: 1,
+          explain: 'หน่วย rem จะย่อ-ขยายตามฐานขนาดตัวอักษรของ root (<html>) ทำให้ทุกส่วนปรับสัดส่วนสอดคล้องกัน'
+        },
+        {
+          topic: 'Module 03 • Theme System',
+          q: 'เทคนิคใดช่วยป้องกันหน้าจอกระพริบเป็นโหมดสว่างก่อนเปลี่ยนเป็นโหมดมืด (FOUC) เมื่อเปิดเว็บ?',
+          options: [
+            'โหลดสคริปต์อ่านค่า localStorage ใน <head> เพื่อตั้ง data-theme ก่อนเบราว์เซอร์วาดหน้าจอ',
+            'รอให้ผู้ใช้กดปุ่มเปลี่ยนธีมใหม่ทุกครั้งที่เปิดเว็บ',
+            'ใส่ CSS ไว้ท้ายไฟล์ <body> หลังสคริปต์ทั้งหมด',
+            'ปิดการใช้งาน JavaScript ในเบราว์เซอร์'
+          ],
+          correct: 0,
+          explain: 'การอ่านค่าจาก localStorage ใน <head> ก่อนโหลดเนื้อหาช่วยให้เบราว์เซอร์ใช้ธีมที่บันทึกไว้ตั้งแต่เฟรมแรก'
+        },
+        {
+          topic: 'Module 04 • Debugging',
+          q: 'เมื่อโค้ดที่ AI สร้างเกิดข้อผิดพลาด (Bug) วิธีแก้ไขที่ได้ผลดีที่สุดคือข้อใด?',
+          options: [
+            'ลบโปรเจกต์ทิ้งแล้วเริ่มสร้างใหม่ทั้งหมดทันที',
+            'ส่งข้อความสั้นๆ ว่า "มันพัง แก้ให้หน่อย" โดยไม่ให้รายละเอียด',
+            'ตรวจสอบ Console Error, ขนาดหน้าจอ หรือ Selector ที่เกิดปัญหา แล้วส่งบริบทเฉพาะจุดให้ AI แก้',
+            'ปิดการแจ้งเตือน Error ในเบราว์เซอร์เพื่อไม่ให้มองเห็น'
+          ],
+          correct: 2,
+          explain: 'การระบุอาการ เงื่อนไขที่เกิด และข้อความ Error ที่ชัดเจนช่วยให้ AI วิเคราะห์สาเหตุ (Root Cause) ได้ตรงจุด'
+        },
+        {
+          topic: 'Module 05 • Security',
+          q: 'เหตุใดเมื่อนำข้อมูลจาก API มาแสดงบนหน้าเว็บจึงควรใช้ .textContent แทน .innerHTML กับข้อความทั่วไป?',
+          options: [
+            'เพื่อให้ตัวอักษรเปลี่ยนเป็นสีรุ้งอัตโนมัติ',
+            'เพื่อป้องกันช่องโหว่ XSS (Cross-Site Scripting) จากสคริปต์ที่อาจแฝงมากับข้อมูล',
+            'เพราะเบราว์เซอร์ไม่รองรับ .innerHTML อีกต่อไป',
+            'เพื่อให้ข้อมูลถูกบันทึกลง Google Sheet ได้เร็วขึ้น'
+          ],
+          correct: 1,
+          explain: '.textContent จะแสดงผลเป็นข้อความล้วน ไม่ตีความแท็ก <script> จึงช่วยป้องกัน XSS ได้อย่างปลอดภัย'
+        },
+        {
+          topic: 'Module 05 • Data Storage',
+          q: 'หากเว็บไซต์ Static บน GitHub Pages ต้องการบันทึกข้อมูลลง Google Sheet อย่างปลอดภัย ควรใช้สถาปัตยกรรมใด?',
+          options: [
+            'ฝังรหัสผ่านบัญชี Google และ Private Key ลงในไฟล์ index.html โดยตรง',
+            'ส่งข้อมูลผ่าน Google Apps Script Web App ที่ผูกกับ Sheet ID เป็นตัวกลางฝั่ง Server',
+            'เปิดเผยรหัสผ่านผู้ใช้ใน localStorage ของหน้าเว็บ',
+            'ให้ผู้เข้าชมแก้โค้ด HTML ของตัวเองก่อนส่งข้อมูล'
+          ],
+          correct: 1,
+          explain: 'Apps Script Web App ทำงานฝั่งเซิร์ฟเวอร์ของ Google ทำให้ไม่ต้องเปิดเผย Credential ในโค้ดหน้าเว็บ'
+        },
+        {
+          topic: 'Module 06 • Deployment',
+          q: 'ข้อใดคือแนวปฏิบัติที่สำคัญก่อน Deploy เว็บไซต์ขึ้นใช้งานจริงบน GitHub Pages?',
+          options: [
+            'อัปโหลดเฉพาะไฟล์ CSS โดยไม่ต้องมีไฟล์ index.html',
+            'ทดสอบฟังก์ชันหลัก ตรวจสอบ Responsive บนมือถือ/เดสก์ท็อป และเช็กเส้นทางไฟล์ (Paths) ให้ถูกต้อง',
+            'ตั้งชื่อไฟล์หน้าแรกเป็น home_final_v2.docx',
+            'ลบไฟล์ภาพประกอบทั้งหมดออกก่อน push โค้ด'
+          ],
+          correct: 1,
+          explain: 'GitHub Pages ใช้ index.html เป็นหน้าแรก และต้องทดสอบ Responsive กับ Relative Paths ของ CSS/JS/ภาพให้ครบ'
+        }
+      ]
+    },
     chatbot: {
       fabLabel: 'ถาม-ตอบรายวิชา',
       fabAria: 'เปิดหน้าต่างถาม-ตอบข้อมูลรายวิชา AI Vibe Code',
@@ -405,6 +576,7 @@ window.I18N_DATA = {
       tools: 'Tools',
       projects: 'Projects',
       faq: 'FAQ',
+      quiz: 'Quiz',
       register: 'Register',
       menuToggle: 'Toggle navigation menu'
     },
@@ -766,6 +938,176 @@ window.I18N_DATA = {
       qrAlt: 'QR Code linking to https://warnjang2518-ship-it.github.io/aivibecoding/',
       qrDownloadPng: 'Download PNG',
       qrDownloadSvg: 'Download SVG'
+    },
+    quiz: {
+      eyebrow: '10-Question Knowledge Check',
+      title: 'AI Vibe Code Quiz & Score Report',
+      desc: 'Enter your learner details and answer all 10 questions to receive an overall score summary, per-item explanations, and automatic Google Sheet logging.',
+      learnerTitle: '1. Learner Information',
+      nameLabel: 'Full Name *',
+      namePlaceholder: 'e.g. Alex Rivera',
+      studentIdLabel: 'Student ID / Group',
+      studentIdPlaceholder: 'e.g. VIBE-001 or Group A',
+      emailLabel: 'Learner Email *',
+      emailPlaceholder: 'student@example.com',
+      levelLabel: 'Experience Level',
+      levelBeginner: 'Beginner',
+      levelIntermediate: 'Intermediate',
+      levelAdvanced: 'Experienced',
+      questionsTitle: '2. Assessment Questions (10 Items)',
+      answeredLabel: 'Answered:',
+      ofTenSuffix: 'questions',
+      questionPrefix: 'Question',
+      submitBtn: 'Submit & View Score Report',
+      resetBtn: 'Clear All Answers',
+      missingInfoMsg: 'Please enter both your Full Name and Email before submitting.',
+      incompletePrefix: 'Please answer all 10 questions (missing:',
+      reportTitle: '3. Overall & Per-Item Score Report',
+      learnerLabel: 'Learner:',
+      idLabel: 'ID / Group:',
+      submittedAtLabel: 'Submitted:',
+      overallScoreLabel: 'Total Score',
+      percentLabel: 'Percentage',
+      statusLabel: 'Result',
+      statusExcellent: 'Excellent (Passed)',
+      statusPass: 'Passed',
+      statusReview: 'Needs Review',
+      correctCountLabel: 'Correct / Incorrect',
+      recommendationPrefix: 'Recommendation:',
+      recExcellent: 'Strong grasp of AI Vibe Engineering principles—you are ready for the Capstone Project.',
+      recPass: 'Solid foundation. Review the missed explanations below to sharpen your verification habits.',
+      recReview: 'Revisit the modules linked to your missed questions and try the quiz again.',
+      printBtn: 'Print / Save PDF Report',
+      retakeBtn: 'Retake Quiz',
+      syncSavedNote: 'Overall score and per-item breakdown queued to Google Sheet (QuizResults tab).',
+      itemReportTitle: 'Per-Item Detailed Report (10 Questions)',
+      badgeCorrect: '✓ Correct (1/1)',
+      badgeWrong: '✕ Incorrect (0/1)',
+      yourAnswerLabel: 'Your answer:',
+      correctAnswerLabel: 'Correct answer:',
+      explanationLabel: 'Explanation:',
+      questions: [
+        {
+          topic: 'Module 01 • Mindset',
+          q: 'What does the "Human-in-the-Loop" principle mean in AI Vibe Code?',
+          options: [
+            'Letting AI write everything and shipping immediately without reading it',
+            'Acting as the software director who designs architecture, guides AI, and reviews output',
+            'Banning AI tools and typing every line manually',
+            'Copy-pasting random snippets until errors disappear'
+          ],
+          correct: 1,
+          explain: 'AI Vibe Code trains learners to lead architecture and systematically verify AI-generated code.'
+        },
+        {
+          topic: 'Module 01 • Prompting',
+          q: 'Which approach helps AI produce accurate code on the very first pass?',
+          options: [
+            'Writing the shortest possible one-word prompt',
+            'Leaving out file structure and requirements so AI guesses freely',
+            'Specifying Role, Context, Constraints, and Acceptance Criteria clearly',
+            'Repeating the exact same vague sentence three times'
+          ],
+          correct: 2,
+          explain: 'Clear context, constraints, and acceptance criteria prevent guesswork and reduce rework.'
+        },
+        {
+          topic: 'Module 02 • AI Tools',
+          q: 'What is a key strength of Agentic Workflows in modern AI code editors?',
+          options: [
+            'They can only edit text inside browser search bars',
+            'They can plan, edit multiple coordinated files, and run verification checks',
+            'They only work on empty folders with zero code',
+            'They replace web browsers and hosting servers automatically'
+          ],
+          correct: 1,
+          explain: 'Agentic workflows plan changes across multiple files and verify results within the workspace.'
+        },
+        {
+          topic: 'Module 02 • Rules & Context',
+          q: 'What is the main benefit of workspace Rules / Instructions?',
+          options: [
+            'Storing desktop wallpaper images',
+            'Enforcing consistent coding style and project constraints across AI outputs',
+            'Automatically deleting all chat history',
+            'Converting HTML files into PDF documents'
+          ],
+          correct: 1,
+          explain: 'Rules and instructions keep style, architecture, and safety guardrails consistent.'
+        },
+        {
+          topic: 'Module 03 • UI & Accessibility',
+          q: 'Which CSS unit scales typography proportionally across the whole site without breaking layout?',
+          options: [
+            'Fixed px values on every single element',
+            'rem units tied to the root <html> font-size',
+            'Replacing all text with static images',
+            'Print-only pt units everywhere'
+          ],
+          correct: 1,
+          explain: 'rem units scale relative to the root <html> font-size so headings, text, and spacing stay balanced.'
+        },
+        {
+          topic: 'Module 03 • Theme System',
+          q: 'How can you prevent a flash of the wrong theme (FOUC) before the page paints?',
+          options: [
+            'Run a tiny inline script in <head> to read localStorage and set data-theme before paint',
+            'Require users to re-select Dark Mode on every page refresh',
+            'Move all CSS links to the bottom of <body>',
+            'Disable JavaScript in the browser'
+          ],
+          correct: 0,
+          explain: 'Applying the saved data-theme attribute inside <head> ensures the first paint uses the right palette.'
+        },
+        {
+          topic: 'Module 04 • Debugging',
+          q: 'What is the most reliable way to fix a bug in AI-generated code?',
+          options: [
+            'Delete the whole project and start over immediately',
+            'Send "it is broken, fix it" with zero details',
+            'Inspect console errors, viewport size, or target selectors and share exact context with AI',
+            'Hide console errors in browser settings'
+          ],
+          correct: 2,
+          explain: 'Sharing reproduction steps, selectors, and console output lets AI pinpoint the root cause.'
+        },
+        {
+          topic: 'Module 05 • Security',
+          q: 'Why should .textContent be preferred over .innerHTML when rendering untrusted API strings?',
+          options: [
+            'To turn text into rainbow gradients automatically',
+            'To prevent Cross-Site Scripting (XSS) from injected HTML/script tags',
+            'Because modern browsers removed .innerHTML',
+            'To speed up Google Sheet synchronization'
+          ],
+          correct: 1,
+          explain: '.textContent treats strings as plain text rather than executable markup, preventing XSS.'
+        },
+        {
+          topic: 'Module 05 • Data Storage',
+          q: 'How should a static GitHub Pages site safely write records to Google Sheets?',
+          options: [
+            'Embed Google account passwords and private keys directly in index.html',
+            'Send requests through a Google Apps Script Web App bound to the Sheet ID',
+            'Store admin credentials in browser localStorage',
+            'Ask visitors to edit index.html before submitting'
+          ],
+          correct: 1,
+          explain: 'Apps Script executes server-side under Google so no private keys are exposed in client JS.'
+        },
+        {
+          topic: 'Module 06 • Deployment',
+          q: 'Which checklist item is essential before deploying a static site to GitHub Pages?',
+          options: [
+            'Upload only CSS files without an index.html entry file',
+            'Test core features, responsive layouts, and relative file paths (CSS, JS, images)',
+            'Rename the main page to home_final_v2.docx',
+            'Delete all image assets before pushing'
+          ],
+          correct: 1,
+          explain: 'GitHub Pages serves index.html as the root and relies on accurate relative asset paths.'
+        }
+      ]
     },
     chatbot: {
       fabLabel: 'Course Q&A',

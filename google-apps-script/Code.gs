@@ -44,6 +44,21 @@ const SCHEMAS = {
     'Theme',
     'Template',
     'FontSize'
+  ],
+  QuizResults: [
+    'Timestamp',
+    'RecordID',
+    'FullName',
+    'StudentId',
+    'Email',
+    'ExperienceLevel',
+    'Score',
+    'TotalQuestions',
+    'Percentage',
+    'Passed',
+    'ItemBreakdown',
+    'Language',
+    'Template'
   ]
 };
 

@@ -110,6 +110,24 @@
         }
       },
       {
+        id: 'quiz',
+        keywords: [
+          'แบบทดสอบ', 'ข้อสอบ', 'ทำข้อสอบ', 'สอบ', '10 ข้อ', 'รายงานคะแนน',
+          'รายงานผล', 'เฉลย', 'quiz', 'test', 'exam', '10 questions', 'score report'
+        ],
+        respond: function () {
+          var qz = dict.quiz;
+          return {
+            text:
+              qz.title + '\n' + qz.desc + '\n\n' +
+              (lang === 'th'
+                ? 'เกณฑ์ประเมิน: 80% ขึ้นไป = ดีเยี่ยม, 60% ขึ้นไป = ผ่านเกณฑ์ พร้อมรายงานผลรายข้อและคำอธิบายเฉลยครบทั้ง 10 ข้อ'
+                : 'Passing criteria: 80%+ = Excellent, 60%+ = Passed, with per-item breakdown and explanations for all 10 questions.'),
+            href: '#quiz'
+          };
+        }
+      },
+      {
         id: 'grading',
         keywords: [
           'คะแนน', 'สัดส่วน', 'วัดผล', 'ประเมิน', 'เกรด', 'โปรเจกต์', 'โครงงาน',

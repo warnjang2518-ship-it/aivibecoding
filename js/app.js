@@ -210,6 +210,9 @@
     if (window.VibeChatbot && typeof window.VibeChatbot.refreshLanguage === 'function') {
       window.VibeChatbot.refreshLanguage();
     }
+    if (window.VibeQuiz && typeof window.VibeQuiz.refreshLanguage === 'function') {
+      window.VibeQuiz.refreshLanguage();
+    }
     if (window.VibeSheetsSync && typeof window.VibeSheetsSync.refreshLanguage === 'function') {
       window.VibeSheetsSync.refreshLanguage();
     }

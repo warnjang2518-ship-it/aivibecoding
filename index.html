@@ -57,6 +57,7 @@
           <li><a href="#tools" data-i18n="nav.tools">เครื่องมือ</a></li>
           <li><a href="#projects" data-i18n="nav.projects">โปรเจกต์</a></li>
           <li><a href="#faq" data-i18n="nav.faq">คำถามที่พบบ่อย</a></li>
+          <li><a href="#quiz" data-i18n="nav.quiz">แบบทดสอบ</a></li>
           <li><a href="#register" data-i18n="nav.register">ลงทะเบียน</a></li>
         </ul>
       </nav>
@@ -99,6 +100,7 @@
         <li><a href="#tools" data-i18n="nav.tools">เครื่องมือ</a></li>
         <li><a href="#projects" data-i18n="nav.projects">โปรเจกต์</a></li>
         <li><a href="#faq" data-i18n="nav.faq">คำถามที่พบบ่อย</a></li>
+        <li><a href="#quiz" data-i18n="nav.quiz">แบบทดสอบ</a></li>
         <li><a href="#register" data-i18n="nav.register">ลงทะเบียน</a></li>
       </ul>
       <div class="mobile-controls">
@@ -436,8 +438,114 @@
       </div>
     </section>
 
+    <!-- 10-Question Learner Quiz & Overall / Per-Item Score Report -->
+    <section id="quiz" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow" data-i18n="quiz.eyebrow">แบบทดสอบวัดความเข้าใจ (10 ข้อ)</span>
+          <h2 class="section-title" data-i18n="quiz.title">แบบทดสอบรายวิชา AI Vibe Code &amp; รายงานผลคะแนน</h2>
+          <p class="section-desc" data-i18n="quiz.desc">กรอกข้อมูลผู้เรียนและทำแบบทดสอบครบทั้ง 10 ข้อ เพื่อดูรายงานผลคะแนนในภาพรวม รายข้อ พร้อมคำอธิบายเฉลย และบันทึกผลเข้า Google Sheet อัตโนมัติ</p>
+        </div>
+
+        <form id="quizForm" class="quiz-shell" novalidate>
+          <!-- Learner Information Card -->
+          <div class="card no-print">
+            <h3 class="card-title" data-i18n="quiz.learnerTitle">1. ข้อมูลผู้เรียนก่อนทำแบบทดสอบ</h3>
+            <div class="form-grid form-grid-2" style="margin-top: 1rem;">
+              <div class="form-field">
+                <label for="quizName" data-i18n="quiz.nameLabel">ชื่อ - นามสกุล *</label>
+                <input id="quizName" type="text" class="form-control" required data-i18n-placeholder="quiz.namePlaceholder" placeholder="เช่น สมหญิง ใจดี" />
+              </div>
+              <div class="form-field">
+                <label for="quizStudentId" data-i18n="quiz.studentIdLabel">รหัสผู้เรียน / กลุ่มเรียน</label>
+                <input id="quizStudentId" type="text" class="form-control" data-i18n-placeholder="quiz.studentIdPlaceholder" placeholder="เช่น VIBE-001 หรือ กลุ่ม A" />
+              </div>
+              <div class="form-field">
+                <label for="quizEmail" data-i18n="quiz.emailLabel">อีเมลผู้เรียน *</label>
+                <input id="quizEmail" type="email" class="form-control" required data-i18n-placeholder="quiz.emailPlaceholder" placeholder="student@example.com" />
+              </div>
+              <div class="form-field">
+                <label for="quizLevel" data-i18n="quiz.levelLabel">ระดับพื้นฐาน</label>
+                <select id="quizLevel" class="form-control">
+                  <option value="Beginner" data-i18n="quiz.levelBeginner">เริ่มต้น</option>
+                  <option value="Intermediate" data-i18n="quiz.levelIntermediate">ปานกลาง</option>
+                  <option value="Advanced" data-i18n="quiz.levelAdvanced">มีประสบการณ์</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Progress & 10 Questions -->
+          <div class="no-print">
+            <div class="quiz-progress-bar-wrap" style="margin-bottom: 1.15rem;">
+              <div class="quiz-progress-head">
+                <span data-i18n="quiz.questionsTitle">2. แบบทดสอบความรู้ (จำนวน 10 ข้อ)</span>
+                <span>
+                  <span id="quizProgressText">ทำไปแล้ว: 0 / 10 ข้อ</span>
+                  (<span id="quizProgressPct">0%</span>)
+                </span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" id="quizProgressFill" style="width: 0%;"></div>
+              </div>
+            </div>
+
+            <div class="quiz-list" id="quizQuestionsList"></div>
+
+            <div class="quiz-error-msg is-hidden" id="quizErrorMsg" role="alert" style="margin-top: 1rem;"></div>
+
+            <div class="form-actions" style="margin-top: 1.25rem;">
+              <button type="submit" class="btn btn-primary" data-i18n="quiz.submitBtn">ส่งคำตอบและดูรายงานคะแนน</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="quizResetBtn" data-i18n="quiz.resetBtn">ล้างคำตอบทั้งหมด</button>
+            </div>
+          </div>
+
+          <!-- Overall & Per-Item Score Report -->
+          <section class="card is-hidden" id="quizReportSection" aria-live="polite">
+            <h3 class="card-title" data-i18n="quiz.reportTitle">3. รายงานผลคะแนนภาพรวมและรายข้อ</h3>
+
+            <div class="report-learner-meta" id="reportLearnerMeta" style="margin-top: 0.9rem;"></div>
+
+            <div class="report-summary-grid">
+              <div class="report-stat-box">
+                <span class="report-stat-label" data-i18n="quiz.overallScoreLabel">คะแนนรวม</span>
+                <span class="report-stat-value report-stat-value--accent" id="reportScoreVal">0 / 10</span>
+              </div>
+              <div class="report-stat-box">
+                <span class="report-stat-label" data-i18n="quiz.percentLabel">ร้อยละ</span>
+                <span class="report-stat-value" id="reportPctVal">0%</span>
+              </div>
+              <div class="report-stat-box">
+                <span class="report-stat-label" data-i18n="quiz.correctCountLabel">ตอบถูก / ผิด</span>
+                <span class="report-stat-value" id="reportRatioVal">✓ 0 / ✕ 0</span>
+              </div>
+              <div class="report-stat-box">
+                <span class="report-stat-label" data-i18n="quiz.statusLabel">ผลการประเมิน</span>
+                <span class="report-stat-value" id="reportStatusVal">-</span>
+              </div>
+            </div>
+
+            <div class="progress-track" style="height: 0.7rem;">
+              <div class="progress-fill" id="reportOverallFill" style="width: 0%;"></div>
+            </div>
+
+            <p class="card-text" id="reportRecommendation" style="margin-top: 0.9rem; font-weight: 600;"></p>
+            <div class="sync-feedback is-success" data-i18n="quiz.syncSavedNote" style="margin-top: 0.85rem;">บันทึกผลคะแนนภาพรวมและรายข้อเข้าคิว Google Sheet (แท็บ QuizResults) แล้ว</div>
+
+            <div class="form-actions no-print" style="margin-top: 1rem;">
+              <button type="button" class="btn btn-secondary btn-sm" id="quizPrintBtn" data-i18n="quiz.printBtn">พิมพ์ / บันทึก PDF รายงาน</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="quizRetakeBtn" data-i18n="quiz.retakeBtn">ทำแบบทดสอบใหม่อีกครั้ง</button>
+            </div>
+
+            <h4 class="card-title" style="margin-top: 1.65rem;" data-i18n="quiz.itemReportTitle">รายงานผลคะแนนรายข้อ (10 ข้อ)</h4>
+            <div class="report-items-list" id="reportItemsList"></div>
+          </section>
+        </form>
+      </div>
+    </section>
+
     <!-- Automatic Google Sheets Data Collection & QR Share Section -->
-    <section id="register" class="section">
+    <section id="register" class="section section--alt">
       <div class="container">
         <div class="section-header">
           <span class="section-eyebrow" data-i18n="collect.eyebrow">ระบบเก็บข้อมูลอัตโนมัติ</span>
@@ -592,6 +700,7 @@
 
   <script src="js/i18n.js"></script>
   <script src="js/sheets-sync.js"></script>
+  <script src="js/quiz.js"></script>
   <script src="js/chatbot.js"></script>
   <script src="js/app.js"></script>
 </body>
